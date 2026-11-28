@@ -3795,22 +3795,32 @@ body.dark-mode .study-scroll-thumb { background: #60a5fa; }
 
 
 
-/* PAAU logo: single compact mark at the top-right of student login */
+/* PAAU logo: show the complete uploaded emblem and motto at the top-right.
+   The source image has unused black space below the ribbon, so crop only that
+   empty area; keep the complete emblem and "KNOWLEDGE FOR SELF RELIANCE" ribbon. */
 #studentPage { position: relative; }
 #studentPage > .paau-corner-logo {
   position: absolute !important;
   top: 16px !important;
   right: 16px !important;
   left: auto !important;
-  width: 54px !important;
-  height: 76px !important;
-  max-width: 54px !important;
-  max-height: 76px !important;
-  object-fit: contain !important;
+  width: 80px !important;
+  height: 72px !important;
+  max-width: 80px !important;
+  max-height: 72px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
   display: block !important;
   z-index: 50 !important;
   margin: 0 !important;
 }
 @media (max-width: 380px) {
-  #studentPage > .paau-corner-logo { top: 12px !important; right: 12px !important; width: 46px !important; height: 65px !important; }
+  #studentPage > .paau-corner-logo {
+    top: 12px !important;
+    right: 12px !important;
+    width: 74px !important;
+    height: 67px !important;
+    max-width: 74px !important;
+    max-height: 67px !important;
+  }
 }
