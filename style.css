@@ -3796,8 +3796,7 @@ body.dark-mode .study-scroll-thumb { background: #60a5fa; }
 
 
 /* PAAU logo: show the complete uploaded emblem and motto at the top-right.
-   The source image has unused black space below the ribbon, so crop only that
-   empty area; keep the complete emblem and "KNOWLEDGE FOR SELF RELIANCE" ribbon. */
+   Use the tightly framed original emblem so the full ribbon and motto remain visible. */
 #studentPage { position: relative; }
 #studentPage > .paau-corner-logo {
   position: absolute !important;
@@ -3808,8 +3807,8 @@ body.dark-mode .study-scroll-thumb { background: #60a5fa; }
   height: 72px !important;
   max-width: 80px !important;
   max-height: 72px !important;
-  object-fit: cover !important;
-  object-position: center top !important;
+  object-fit: contain !important;
+  object-position: center center !important;
   display: block !important;
   z-index: 50 !important;
   margin: 0 !important;
