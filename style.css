@@ -3794,24 +3794,23 @@ body.dark-mode .study-scroll-thumb { background: #60a5fa; }
 }
 
 
-/* PAAU logo: top-right of student login page */
+
+/* PAAU logo: single compact mark at the top-right of student login */
 #studentPage { position: relative; }
-#studentPage .paau-corner-logo {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 58px;
-  height: auto;
-  max-height: 100px;
-  object-fit: contain;
-  z-index: 30;
+#studentPage > .paau-corner-logo {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  left: auto !important;
+  width: 54px !important;
+  height: 76px !important;
+  max-width: 54px !important;
+  max-height: 76px !important;
+  object-fit: contain !important;
+  display: block !important;
+  z-index: 50 !important;
+  margin: 0 !important;
 }
 @media (max-width: 380px) {
-  #studentPage .paau-corner-logo { top: 12px; right: 12px; width: 48px; }
+  #studentPage > .paau-corner-logo { top: 12px !important; right: 12px !important; width: 46px !important; height: 65px !important; }
 }
-
-
-/* PAAU logo: top-right of student login page */
-#studentPage { position: relative; }
-#studentPage .paau-corner-logo { position:absolute; top:16px; right:16px; width:58px; height:auto; max-height:100px; object-fit:contain; z-index:30; }
-@media (max-width:380px) { #studentPage .paau-corner-logo { top:12px; right:12px; width:48px; } }
