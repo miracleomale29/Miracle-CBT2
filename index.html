@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome To MiracleCBT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+ <!-- Simple image -->
+
+
+
+
+<!-- CANDIDATE ID -->
+<div class="top-id">
+  <div id="candidateId"></div>
+</div>
+
+<!-- START POPUP -->
+<div id="startPopup" class="popup">
+
+  <div class="popup-box">
+
+    <div class="popup-icon">📘</div>
+
+    <h2 id="popupTitle">Welcome</h2>
+    <p>Click Start when you are ready.</p>
+
+    <button id="startExamBtn" onclick="startSelectedExam()" class="start-btn">
+      Start Exam
+    </button>
+
+    <button onclick="closePopup()" class="back-btn">
+      ← Back
+    </button>
+
+  </div>
+
+</div>
+
+
+
+
+
+
+<!-- STUDENT LOGIN -->
+<div id="studentPage" class="screen active">
+
+  <div class="login-container">
+   <div class="login-avatar">
+    <img src="your-logo.png">
+  </div>
+    <h2>Student Login</h2>
+
+    <input type="text" id="studentName" placeholder="Enter Your Name">
+
+    <div class="password-wrapper">
+      <input type="password" id="studentPassword" placeholder="Enter Password">
+      <button type="button" class="toggle-password" id="togglePasswordBtn"
+        onclick="togglePassword()" aria-label="Show password" aria-pressed="false">
+        <svg id="passwordVisibilityIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <button onclick="checkLogin()">Login</button>
+    <div class="contact-info">
+  <p>Need help?</p>
+  <p>📞 08139134439</p>
+  <p>💬 <a href="https://wa.me/2348139134439" target="_blank">Chat on WhatsApp</a></p>
+  <p>📧 support@cbtapp.com</p>
+  
+</div>
+  </div>
+
+</div>
+<div id="dashboardPage" class="screen">
+  <div class="logo dashboard-school-logo">
+    <img src="logo.png" id="mainLogo" alt="PAAU school logo">
+  </div>
+  <div class="menu-icon" onclick="toggleMenu()" aria-label="Open menu">☰</div>
+  <div id="dropdownMenu" class="dropdown">
+    <div class="menu-logo"><img src="logo.png" alt="Miracle CBT Logo"></div>
+    <button onclick="showSettings()">Settings</button>
+    <button onclick="showStudyMaterials()">Study Materials</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <main class="dashboard-shell">
+    <header class="dashboard-header">
+      <div class="dashboard-greeting">
+        <span class="dashboard-eyebrow">MIRACLE CBT • STUDENT SPACE</span>
+        <h2>Welcome back, <span id="dashboardName"></span></h2>
+        <p>Your next learning milestone starts here.</p>
+      </div>
+      <div class="dashboard-avatar-wrap">
+        <img id="dashboardAvatar" src="" class="dashboard-avatar" alt="Student profile">
+        <span class="avatar-online-dot" aria-label="Active"></span>
+      </div>
+    </header>
+
+    <section class="dashboard-hero">
+      <div class="hero-copy">
+        <span class="hero-label">A LITTLE PROGRESS EVERY DAY</span>
+        <div id="motivationText">Keep showing up. Every focused study session moves you forward.</div>
+        <p>Stay consistent, practise actively, and trust the process.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none"><path d="M60 10 72 43 106 55 72 67 60 100 48 67 14 55 48 43 60 10Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="m60 35 6 15 15 5-15 6-6 15-6-15-15-6 15-5 6-15Z" fill="currentColor"/></svg>
+      </div>
+    </section>
+
+    <section class="dashboard-section quick-section">
+      <div class="section-heading"><div><span class="section-kicker">GET STARTED</span><h3>Your study shortcuts</h3></div></div>
+      <div class="quick-action-grid">
+        <button class="quick-action quiz-action" onclick="startDailyQuiz()">
+          <span class="action-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="action-text"><b>Daily Quiz</b><small>20 mixed practice questions</small></span><span class="action-arrow">→</span>
+        </button>
+        <button class="quick-action library-action" onclick="showStudyMaterials()">
+          <span class="action-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="action-text"><b>Study Library</b><small>Open your 200 level courses</small></span><span class="action-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="dashboard-section general-exam-section">
+      <div class="section-heading">
+        <div><span class="section-kicker">PRACTICE &amp; PREPARE</span><h3>General Examination CBT</h3><p>Choose a subject and test your knowledge.</p></div>
+        <span class="course-count">05 SUBJECTS</span>
+      </div>
+      <div class="subject-grid dashboard-course-grid general-exam-grid">
+        <button class="subject-card exam-math" onclick="startSubject('math')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14M12 5v14M5 12h14M7 19l10-14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="course-info"><b>Mathematics</b><small>Numerical reasoning &amp; calculations</small></span><span class="arrow">›</span></button>
+        <button class="subject-card exam-english" onclick="startSubject('english')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M12 5v14M8 19h8M7 9h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="course-info"><b>Use of English</b><small>Grammar, comprehension &amp; vocabulary</small></span><span class="arrow">›</span></button>
+        <button class="subject-card exam-biology" onclick="startSubject('biology')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4 7-11a7 7 0 0 0-14 0c0 7 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 19c0-5 2-8 5-10M12 15l-4-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="course-info"><b>Biology</b><small>Living organisms &amp; life processes</small></span><span class="arrow">›</span></button>
+        <button class="subject-card exam-chemistry" onclick="startSubject('chemistry')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="course-info"><b>Chemistry</b><small>Matter, reactions &amp; calculations</small></span><span class="arrow">›</span></button>
+        <button class="subject-card exam-physics" onclick="startSubject('physics')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="9" ry="4" stroke="currentColor" stroke-width="1.5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" stroke="currentColor" stroke-width="1.5" transform="rotate(-45 12 12)"/></svg></span><span class="course-info"><b>Physics</b><small>Motion, energy &amp; physical principles</small></span><span class="arrow">›</span></button>
+      </div>
+    </section>
+
+    <section class="dashboard-section courses-section">
+      <div class="section-heading"><div><span class="section-kicker">YOUR LEARNING PATH</span><h3>My 200 Level Courses</h3><p>First Semester • 2026/2027</p></div><span class="course-count">07 COURSES</span></div>
+      <div class="subject-grid dashboard-course-grid">
+        <button class="subject-card course-ana" onclick="openSubjectMaterials('ana203')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-2 2-2 4-1 6-3-1-5 1-5 4a6 6 0 0 0 12 0c0-2-1-4-3-5 0 3-2 3-2 1 0-2 1-4-1-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="course-info"><b>ANA 203</b><small>Anatomy II</small></span><span class="arrow">›</span></button>
+        <button class="subject-card course-pio" onclick="openSubjectMaterials('pio203')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h3l2-6 4 12 2-6h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="course-info"><b>PIO 203</b><small>Excitable Tissues (Nerve &amp; Muscle)</small></span><span class="arrow">›</span></button>
+        <button class="subject-card course-pio2" onclick="openSubjectMaterials('pio211')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="course-info"><b>PIO 211</b><small>Special Physiology I</small></span><span class="arrow">›</span></button>
+        <button class="subject-card course-pio3" onclick="openSubjectMaterials('pio201')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3ZM9 22h6M9 9a3 3 0 0 1 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="course-info"><b>PIO 201</b><small>General Physiology II</small></span><span class="arrow">›</span></button>
+        <button class="subject-card course-bch" onclick="openSubjectMaterials('bch201')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="course-info"><b>BCH 201</b><small>Biochemistry I</small></span><span class="arrow">›</span></button>
+        <button class="subject-card course-com" onclick="openSubjectMaterials('com201')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8m-4-4v4m-5-9 3-3 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="course-info"><b>COM 201</b><small>Computer Science</small></span><span class="arrow">›</span></button>
+        <button class="subject-card course-ent" onclick="openSubjectMaterials('ent211')"><span class="course-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20v-6h6v6M8 10h.01M12 10h.01M16 10h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="course-info"><b>ENT 211</b><small>Entrepreneurship</small></span><span class="arrow">›</span></button>
+      </div>
+    </section>
+    <footer class="dashboard-footer">MIRACLE CBT <span>•</span> Learn with purpose. Grow with consistency.</footer>
+  </main>
+</div>
+  <div id="welcomePopup" class="welcome-popup">
+  <div class="popup-box">
+    <h3>👋 Welcome <span id="popupName"></span>!</h3>
+    <p id="popupMessage"></p>
+    <div class="popup-avatar">
+  <img id="popupAvatar" src="default.png">
+</div>
+  </div>
+
+</div>
+<!-- EXAM PAGE -->
+<div id="examPage" class="screen exam-page">
+
+ 
+<!-- RESULT PAGE -->
+
+<div id="progressText" class="progress-below"></div>
+
+  <div class="exam-header">
+   
+      
+  
+   
+    Welcome To CBT Exam Practice
+  </div>
+
+  
+
+  <div class="exam-box">
+
+    <div id="questionNav" class="question-nav"></div>
+
+    <div class="timer">
+      Time Left: <span id="time">60</span>s
+    </div>
+
+    <h3 id="questionText"></h3>
+
+    <div id="optionsContainer"></div>
+
+    <div id="explanation"></div>
+
+    <button id="backBtn" onclick="previousQuestion()" style="display:none;">Back</button>
+
+    <button id="nextBtn" onclick="nextQuestion()" style="display:none;">Next</button>
+
+   <button onclick="submitExam()" class="submit-btn">
+  🚀 Submit Exam
+</button>
+
+  </div>
+
+</div>
+<div id="resultPage" class="screen"></div>
+<script src="math.js"></script>
+<script src="english.js"></script>
+<script src="biology.js"></script>
+<script src="chemistry.js"></script>
+<script src="physics.js"></script>
+<script src="pio102.js"></script>
+<script src="script.js"></script>
+<script src="pio102-extra.js"></script>
+
+<!-- SETTINGS PAGE -->
+<div id="settingsPage" class="screen">
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  <div id="dropdownMenuSettings" class="dropdown">
+  <div class="menu-logo">
+    <img src="logo.png" alt="PAAU Logo">
+  </div>
+   <button onclick="goToDashboard()">🏠 Dashboard</button>
+    <button onclick="showSettings()">⚙️ Settings</button>
+    <button onclick="showStudyMaterials()">📚 Study Materials</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+  
+  <div class="settings-container">
+    <h2>⚙️ Settings</h2>
+    
+    <div class="setting-item">
+      <h3>👤 Profile</h3>
+      <p><strong>Name:</strong> <span id="settingName"></span></p>
+      <p><strong>Matric No:</strong> <span id="settingMatric"></span></p>
+      <p><strong>Department:</strong> <span id="settingDept"></span></p>
+    </div>
+    
+    <div class="setting-item">
+      <h3>🔔 Notifications</h3>
+      <label class="toggle">
+        <input type="checkbox" id="dailyReminder" onchange="saveSetting('dailyReminder', this.checked)">
+        <span>Daily Quiz Reminder</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="progressUpdate" onchange="saveSetting('progressUpdate', this.checked)">
+        <span>Weekly Progress Update</span>
+      </label>
+    </div>
+    
+    <div class="setting-item">
+      <h3>🎨 Appearance</h3>
+      <label class="toggle">
+        <input type="checkbox" id="darkMode" onchange="toggleDarkMode(this.checked)">
+        <span>Dark Mode</span>
+      </label>
+    </div>
+    
+    <div class="setting-item">
+      <h3>🔐 Security</h3>
+      <button onclick="showChangePassword()" class="setting-btn">Change Password</button>
+    </div>
+    
+    <button onclick="goToDashboard()" class="back-btn">← Back to Dashboard</button>
+  </div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+
+<div id="changePasswordModal" class="modal">
+  <div class="modal-box">
+    <h3>🔐 Change Password</h3>
+    
+    <!-- Current Password with Toggle -->
+    <div class="password-input-wrapper">
+      <input type="password" id="currentPassword" placeholder="Current Password">
+      <span class="password-toggle" onclick="toggleModalPassword('currentPassword', this)">👁️</span>
+    </div>
+    
+    <!-- New Password with Toggle -->
+    <div class="password-input-wrapper">
+      <input type="password" id="newPassword" placeholder="New Password">
+      <span class="password-toggle" onclick="toggleModalPassword('newPassword', this)">👁️</span>
+    </div>
+    
+    <!-- Confirm Password with Toggle -->
+    <div class="password-input-wrapper">
+      <input type="password" id="confirmPassword" placeholder="Confirm New Password">
+      <span class="password-toggle" onclick="toggleModalPassword('confirmPassword', this)">👁️</span>
+    </div>
+    
+    <p id="passwordError" class="error-text"></p>
+    <button onclick="changePassword()" class="save-btn">Save Changes</button>
+    <button onclick="closePasswordModal()" class="cancel-btn">Cancel</button>
+  </div>
+</div>
+
+
+<!-- STUDY MATERIALS PAGE -->
+<div id="studyMaterialsPage" class="screen">
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+<div class="dropdown">
+  <div class="menu-logo">
+    <img src="logo.png" alt="PAAU Logo">
+  </div>
+  <button onclick="goToDashboard()">🏠 Dashboard</button>
+  <button onclick="showSettings()">⚙️ Settings</button>
+  <button onclick="showStudyMaterials()">📚 Study Materials</button>
+  <button onclick="logout()">🚪 Logout</button>
+</div>
+
+  
+  <div class="study-container">
+    <div class="study-hero">
+      <span class="study-eyebrow">LEARN • REVISE • EXCEL</span>
+      <h2>Study Materials</h2>
+      <p class="study-subtitle">Choose a subject and build your understanding, one topic at a time.</p>
+      <div class="study-hero-note"><span>📚</span><span>Your learning library</span></div>
+    </div>
+
+    <div class="materials-section-heading">
+      <div><h3>My 200 Level Courses</h3><p>First Semester • 2026/2027</p></div>
+      <span class="subject-total">7 COURSES</span>
+    </div>
+
+    <div class="materials-grid">
+      <div class="material-card course-ana" onclick="openSubjectMaterials('ana203')">
+        <div class="material-icon"><svg class="study-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7a2.5 2.5 0 1 1-3.5-3.5A2.5 2.5 0 0 1 7 7l10 10a2.5 2.5 0 1 1 3.5 3.5A2.5 2.5 0 0 1 17 17L7 7Z"/></svg></div>
+        <div class="material-card-copy"><h3>ANA 203</h3><p>Anatomy II</p></div>
+        <span class="resource-count">Coming soon</span><span class="material-arrow">→</span>
+      </div>
+      <div class="material-card course-pio" onclick="openSubjectMaterials('pio203')">
+        <div class="material-icon"><svg class="study-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div>
+        <div class="material-card-copy"><h3>PIO 203</h3><p>Excitable Tissues (Nerve &amp; Muscle)</p></div>
+        <span class="resource-count">Coming soon</span><span class="material-arrow">→</span>
+      </div>
+      <div class="material-card course-pio2" onclick="openSubjectMaterials('pio211')">
+        <div class="material-icon"><svg class="study-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg></div>
+        <div class="material-card-copy"><h3>PIO 211</h3><p>Special Physiology I</p></div>
+        <span class="resource-count">Coming soon</span><span class="material-arrow">→</span>
+      </div>
+      <div class="material-card course-pio3" onclick="openSubjectMaterials('pio201')">
+        <div class="material-icon"><svg class="study-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5a3 3 0 0 0-5.8-1A3.5 3.5 0 0 0 4 10a3.5 3.5 0 0 0 2 6.5A3 3 0 0 0 12 18Zm0-13a3 3 0 0 1 5.8-1A3.5 3.5 0 0 1 20 10a3.5 3.5 0 0 1-2 6.5A3 3 0 0 1 12 18"/></svg></div>
+        <div class="material-card-copy"><h3>PIO 201</h3><p>General Physiology II</p></div>
+        <span class="resource-count">Coming soon</span><span class="material-arrow">→</span>
+      </div>
+      <div class="material-card course-bch" onclick="openSubjectMaterials('bch201')">
+        <div class="material-icon"><svg class="study-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7l-5.2 8.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 10V3M8 15h8"/></svg></div>
+        <div class="material-card-copy"><h3>BCH 201</h3><p>Biochemistry I</p></div>
+        <span class="resource-count">8 study topics</span><span class="material-arrow">→</span>
+      </div>
+      <div class="material-card course-com" onclick="openSubjectMaterials('com201')">
+        <div class="material-icon"><svg class="study-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M2 21h20M8 17l-1 4m9-4 1 4"/></svg></div>
+        <div class="material-card-copy"><h3>COM 201</h3><p>Computer Science</p></div>
+        <span class="resource-count">Coming soon</span><span class="material-arrow">→</span>
+      </div>
+      <div class="material-card course-ent" onclick="openSubjectMaterials('ent211')">
+        <div class="material-icon"><svg class="study-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-2-20a7 7 0 0 0-4 12.7c.8.6 1 1.3 1 2.3h6c0-1 .2-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg></div>
+        <div class="material-card-copy"><h3>ENT 211</h3><p>Entrepreneurship</p></div>
+        <span class="resource-count">Coming soon</span><span class="material-arrow">→</span>
+      </div>
+    </div>
+
+    <button onclick="goToDashboard()" class="back-btn">← Back to Dashboard</button>
+  </div>
+</div>
+
+
+<!-- SUBJECT MATERIALS DETAIL PAGE -->
+<!-- SUBJECT MATERIALS DETAIL PAGE -->
+<div id="subjectMaterialsPage" class="screen">
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  
+  <!-- NEW: Quick Access Menu for Recent and Favorites -->
+  <div id="quickAccessMenu" class="quick-access-menu">
+    <button onclick="showRecentViewed()">🕐 Recent Viewed</button>
+    <button onclick="showFavorites()">❤️ Favorites</button>
+  </div>
+  
+  <div class="study-container">
+    <div class="detail-page-heading"><button class="detail-back" onclick="showStudyMaterials()">← Courses</button><h2 id="subjectMaterialTitle">📚 Study Materials</h2><p class="detail-page-subtitle">Choose a topic to continue learning at your own pace.</p></div>
+    <label class="topic-search-wrap"><span>⌕</span><input id="topicSearch" type="search" placeholder="Search lecture topics..." oninput="filterStudyTopics(this.value)"></label>
+    
+    <!-- Sections that will be toggled via menu -->
+    <div id="recentViewedSection" class="toggle-section" style="display: none;">
+      <h4 style="color: #007bff; margin: 15px 0 10px 0;">🕐 Recently Viewed</h4>
+      <div id="recentViewedList"></div>
+    </div>
+    
+    <div id="favoritesSection" class="toggle-section" style="display: none;">
+      <h4 style="color: #e91e63; margin: 15px 0 10px 0;">❤️ Favorites</h4>
+      <div id="favoritesList"></div>
+    </div>
+    
+    <div class="materials-list" id="materialsList">
+      <!-- Populated by JavaScript -->
+    </div>
+    
+    <button onclick="showStudyMaterials()" class="back-btn">← Back to Materials</button>
+  </div>
+</div>
+<!-- ERROR POPUP - Styled like welcome popup -->
+<div id="errorPopup" class="error-popup">
+  <div class="popup-box">
+    <div class="popup-icon">❌</div>
+    <h3>Invalid Login</h3>
+    <p>Please check your username and password</p>
+    <button class="error-btn" onclick="closeErrorPopup()">Try Again</button>
+  </div>
+</div>
+
+
+</body>
+</html>
