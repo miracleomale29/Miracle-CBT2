@@ -3809,3 +3809,9 @@ body.dark-mode .study-scroll-thumb { background: #60a5fa; }
 @media (max-width: 380px) {
   #studentPage .paau-corner-logo { top: 12px; right: 12px; width: 48px; }
 }
+
+
+/* PAAU logo: top-right of student login page */
+#studentPage { position: relative; }
+#studentPage .paau-corner-logo { position:absolute; top:16px; right:16px; width:58px; height:auto; max-height:100px; object-fit:contain; z-index:30; }
+@media (max-width:380px) { #studentPage .paau-corner-logo { top:12px; right:12px; width:48px; } }
